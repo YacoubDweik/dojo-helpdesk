@@ -1,6 +1,8 @@
 import "./globals.css";
 import { Poppins } from "next/font/google";
 
+export const dynamic = "force-dynamic"; // No cache!
+
 const poppins = Poppins({
   subsets: ["latin"],
   preload: true,

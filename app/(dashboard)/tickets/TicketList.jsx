@@ -1,14 +1,33 @@
+import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
 
 async function getTickets() {
   await new Promise((res) => setTimeout(res, 1000));
-  const res = await fetch("http://localhost:4000/tickets", {
-    next: {
-      revalidate: 0, // use 0 to opt out of using cache
-    },
-  });
+  // This is the old code for API route handler before Supabase DB:
+  // const res = await fetch("http://localhost:3000/api/tickets", {
+  //   next: {
+  //     revalidate: 0, // use 0 to opt out of using cache
+  //   },
+  // });
 
-  return res.json();
+  // return res.json();
+
+  /* *********************************************************** */
+
+  // 1. Initialize the modern server client
+  const supabase = await createClient();
+
+  // 2. Fetch data directly from Supabase
+  // Supabase automatically applies RLS based on the user's cookie
+  const { data, error } = await supabase.from("tickets").select();
+
+  if (error) {
+    console.error("Error fetching tickets:", error.message);
+    throw new Error(error.msg); // To load error.jsx
+    return []; // Return an empty array so the map function doesn't crash
+  }
+
+  return data;
 }
 
 export default async function TicketList() {

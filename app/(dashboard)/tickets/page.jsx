@@ -1,7 +1,11 @@
-import { Suspense } from "react"
-import TicketList from "./TicketList"
-import Loading from "../(dashboard)/loading"
-import Link from "next/link"
+import { Suspense } from "react";
+import TicketList from "./TicketList";
+import Loading from "@/app/(dashboard)/loading";
+import Link from "next/link";
+
+export const metadata = {
+  title: "Dojo Helpdesk | Tickets",
+};
 
 export default function Tickets() {
   return (
@@ -9,7 +13,9 @@ export default function Tickets() {
       <nav>
         <div>
           <h2>Tickets</h2>
-          <p><small>Currently open tickets.</small></p>
+          <p>
+            <small>Currently open tickets.</small>
+          </p>
         </div>
         <Link href="/tickets/create" className="ml-auto">
           <button className="btn-primary">New Ticket</button>
@@ -19,5 +25,5 @@ export default function Tickets() {
         <TicketList />
       </Suspense>
     </main>
-  )
+  );
 }
